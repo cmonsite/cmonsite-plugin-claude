@@ -1,7 +1,7 @@
 {
   "name": "cmonsite",
-  "version": "1.0.0",
-  "description": "Prenez le contrôle de votre site CmonSite : modifiez vos pages, ajoutez des sections, réécrivez vos textes et ajustez le design, directement dans votre éditeur.",
+  "version": "1.1.0",
+  "description": "Prenez le contrôle de votre site CmonSite : modifiez vos pages, ajoutez des sections, réécrivez vos textes, ajustez le design et gérez votre boutique, avec ou sans l'éditeur ouvert.",
   "author": {
     "name": "CmonSite",
     "url": "https://www.cmonsite.fr"

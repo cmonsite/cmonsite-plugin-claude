@@ -1,10 +1,12 @@
 # CmonSite pour Claude
 
-Ce plugin connecte Claude à l'éditeur de votre site [CmonSite](https://www.cmonsite.fr). Décrivez ce que vous voulez en langage naturel : Claude modifie vos pages, ajoute des sections, réécrit vos textes, insère des images, des icônes ou des liens et ajuste le design. Chaque modification s'applique en direct dans l'éditeur ouvert dans votre navigateur et s'annule en un clic.
+Ce plugin connecte Claude à votre site [CmonSite](https://www.cmonsite.fr). Décrivez ce que vous voulez en langage naturel : Claude modifie vos pages, ajoute des sections, réécrit vos textes, insère des images, des icônes ou des liens, ajuste le design, crée des pages et consulte ou met à jour votre boutique (produits, commandes, clients, codes promo, blog, avis, réservations…).
+
+Aucun éditeur ouvert n'est nécessaire : Claude lit et modifie les pages telles qu'enregistrées sur votre site, vérifie le rendu par une capture, et chaque modification peut être annulée depuis l'historique des révisions. Si l'éditeur est ouvert et jumelé, les modifications s'y appliquent en direct et s'annulent en un clic.
 
 ## Prérequis
 
-- Un site CmonSite et un accès à son éditeur.
+- Un site CmonSite et un accès à son administration.
 - Un compte Claude permettant d'utiliser des plugins ou des connecteurs.
 
 ## Installation et connexion
@@ -22,8 +24,8 @@ Ce plugin connecte Claude à l'éditeur de votre site [CmonSite](https://www.cmo
    /plugin install cmonsite@cmonsite
    ```
 
-2. À la première utilisation, Claude vous demande d'autoriser l'accès à votre compte CmonSite (connexion OAuth sur cmonsite.fr). Vous pouvez révoquer cet accès à tout moment depuis la rubrique « Applications connectées » de votre administration CmonSite.
-3. Ouvrez l'éditeur de votre site et cliquez sur le bouton de jumelage pour que Claude puisse travailler sur la page affichée.
+2. À la première utilisation, Claude vous demande d'autoriser l'accès à votre compte CmonSite (connexion OAuth sur cmonsite.fr). L'écran de connexion vous laisse choisir les autorisations accordées (pages et design, boutique, commandes et clients…). Vous pouvez révoquer cet accès à tout moment depuis la rubrique « Applications connectées » de votre administration CmonSite, qui affiche aussi le journal des actions.
+3. Facultatif : pour voir les modifications en direct, ouvrez l'éditeur de votre site et cliquez sur le bouton de jumelage.
 
 ## Exemples de demandes
 
@@ -31,6 +33,8 @@ Ce plugin connecte Claude à l'éditeur de votre site [CmonSite](https://www.cmo
 - « Ajoute une section témoignages sous la bannière. »
 - « Mets en avant mes trois produits les plus récents sur la page Boutique. »
 - « Harmonise les couleurs des boutons avec celles de mon logo. »
+- « Crée une page « Nos ateliers » avec une présentation de nos cours. »
+- « Liste mes commandes de la semaine qui ne sont pas encore expédiées. »
 
 ## Contenu du plugin
 
@@ -44,6 +48,8 @@ Ce plugin ne contient aucun code exécuté sur votre ordinateur. Il contacte un 
 Les échanges avec ce serveur contiennent :
 
 - vos demandes de lecture et de modification (structure et contenu des pages, réglages de design, liste des pages et des produits) ;
+- les données de votre site que vous demandez de consulter ou de modifier par l'API d'administration (produits, commandes, clients, codes promo, blog, avis, réservations…), dans la limite des autorisations accordées ;
+- les captures du rendu de vos pages demandées pour vérifier une modification ;
 - les images que vous demandez d'héberger sur votre site ;
 - les recherches d'images, d'icônes et de polices, ainsi que les demandes de génération d'images par IA, qui consomment les crédits de votre site.
 
