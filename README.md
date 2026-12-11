@@ -41,6 +41,18 @@ Aucun éditeur ouvert n'est nécessaire : Claude lit et modifie les pages telles
 - `.mcp.json` : déclare le serveur MCP distant de CmonSite.
 - `skills/cmonsite/SKILL.md` : consignes de travail de Claude sur votre site.
 
+## Ce que les outils du serveur peuvent faire
+
+Le serveur MCP de CmonSite agit sur votre site avec les autorisations que vous avez accordées à la connexion. En plus de la lecture, ses outils peuvent :
+
+- **Publier** : modifier le contenu visible par les visiteurs de votre site (pages, sections, textes, images, design global, menus, bandeau, pop-up, FAQ, réglages du site), créer des pages et publier des articles de blog.
+- **Supprimer** : retirer des éléments d'une page et supprimer des articles, catégories et mots-clés du blog, des produits, déclinaisons, images de produit, catégories, marques, fournisseurs et caractéristiques, des codes promo, des groupes et adresses de clients, des abonnés à la newsletter, des avis, des questions de FAQ, des redirections, des commentaires de photos, des traductions, des agendas, événements et fermetures de réservation, et des relances marketing.
+- **Envoyer** : envoyer des e-mails à vos clients, seulement si vous le demandez explicitement : avis de changement de statut d'une commande, confirmation d'une réservation, e-mail de bienvenue d'un compte client créé. Par défaut, aucune notification n'est envoyée.
+- **Créer des commandes** : enregistrer une commande dans votre boutique (par exemple une vente faite hors du site). Aucun paiement n'est débité ni remboursé : le plugin ne réalise aucun paiement, virement ou remboursement.
+- **Modifier des accès** : changer le groupe d'un client (et donc les tarifs et avantages propres à ce groupe) et ajuster ses points de fidélité. Le plugin ne modifie ni vos collaborateurs, ni leurs droits, ni les accès à votre administration.
+
+Chaque modification d'une page crée un point de retour dans l'historique des révisions. Chaque action passe par votre compte, apparaît dans le journal de la rubrique « Applications connectées » et reste limitée aux autorisations accordées : sans l'autorisation correspondante (par exemple commandes et clients), l'outil est refusé.
+
 ## Données et services contactés
 
 Ce plugin ne contient aucun code exécuté sur votre ordinateur. Il contacte un seul service : le serveur MCP de CmonSite, `https://www.cmonsite.fr/mcp`, hébergé et exploité par CmonSite (LORD OF WEB SARL).

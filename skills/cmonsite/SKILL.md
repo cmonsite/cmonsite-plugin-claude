@@ -12,7 +12,7 @@ Piloter le site CmonSite de l'utilisateur avec les outils du serveur MCP `cmonsi
 1. Si les outils `cmonsite` ne sont pas disponibles, demander à l'utilisateur d'autoriser le connecteur CmonSite (connexion à son compte), puis réessayer.
 2. Appeler `list_open_editors` pour choisir le mode de travail :
    - **un éditeur ouvert et jumelé** (mode online) : il est utilisé d'office ; plusieurs, demander lequel et passer son `editor_id` ;
-   - **aucun éditeur** (mode offline) : ne pas exiger l'ouverture de l'éditeur. Travailler sur le site enregistré : `list_pages` (les pages avec `"offline": true`), puis les outils de lecture et `apply_operations` avec `mode="offline"`. Si la connexion donne accès à plusieurs sites, demander lequel et le passer dans `site`.
+   - **aucun éditeur** (mode offline) : ne pas exiger l'ouverture de l'éditeur. Travailler sur le site enregistré : `list_pages` (les pages avec `"offline": true`), puis les outils de lecture et `apply_operations` avec `path` et `state`, sans préciser `mode` : sans éditeur ouvert, le serveur travaille de lui-même sur le site enregistré (la réponse porte `mode: "offline"`). Seuls `open_page`, `manage_test_cart` et `generate_images` exigent un éditeur ouvert. Si la connexion donne accès à plusieurs sites, demander lequel et le passer dans `site`.
 3. Avant toute modification, appeler `get_editing_guide` (règles), puis `get_page_outline` (état réel de la page ; en offline, garder le `state` renvoyé).
 
 ## Règles de travail
@@ -25,7 +25,7 @@ Piloter le site CmonSite de l'utilisateur avec les outils du serveur MCP `cmonsi
 - Image fournie par l'utilisateur : l'héberger avec `upload_image`. `generate_images` (éditeur ouvert seulement) consomme les crédits du site : ne l'utiliser que si aucune photo de `search_images` ne convient, et le signaler.
 - Modifications :
   - online : chaque `apply_operations` s'applique directement dans l'éditeur (un seul « annuler ») ;
-  - offline : `apply_operations` avec `mode`, `path` et `state` écrit la page en base ; une révision « Avant Claude » permet le retour en arrière. Le design global (`design_edit_style`) se modifie dans un appel séparé, avec le `state` de `get_design_rules` en offline : prévenir que tout le site change.
+  - offline (par défaut sans éditeur ouvert) : `apply_operations` avec `path` et `state` écrit la page en base ; une révision « Avant Claude » permet le retour en arrière. Le design global (`design_edit_style`) se modifie dans un appel séparé, avec le `state` de `get_design_rules` en offline : prévenir que tout le site change.
   - Dans les deux cas : résumer le changement prévu, l'appliquer, puis relire la page avec `get_page_outline`. Hors éditeur, vérifier le rendu avec `capture_page` et appliquer les corrections qu'il propose.
 - Produits, commandes, clients, codes promo, blog, avis, newsletter, réservations, agendas, statistiques, menus, réglages et création d'une page vide : `api_describe` (routes et corps attendus), puis `api_read` pour lire, `api_create` pour créer, `api_update` pour modifier et `api_delete` pour supprimer, sans éditeur. Avant une écriture, confirmer avec l'utilisateur ; ne jamais notifier un client sans sa demande explicite.
 - Conserver le ton et la charte du site lors de la réécriture de textes, sauf demande contraire.
